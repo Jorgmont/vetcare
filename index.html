@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="docTitle">VetCare - Dashboard Clínico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span id="lblClinicName">VetCare</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="view-dashboard"><i class="fas fa-th-large"></i>
+                    Dashboard</a>
+                <a href="#" class="nav-item" data-target="view-citas"><i class="fas fa-calendar-alt"></i> Citas</a>
+                <a href="#" class="nav-item" data-target="view-calendario"><i class="fas fa-calendar-day"></i>
+                    Calendario</a>
+                <a href="#" class="nav-item" data-target="view-recordatorios"><i class="fas fa-bell"></i>
+                    Recordatorios</a>
+                <a href="#" class="nav-item" data-target="view-historial"><i class="fas fa-archive"></i> Historial</a>
+                <a href="#" class="nav-item" data-target="view-ajustes"><i class="fas fa-cog"></i> Ajustes</a>
+            </nav>
+            <div class="logout">
+                <a href="#" class="nav-item"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h1>Hola, <span class="highlight" id="lblDoctorName">Dr. Ezequiel</span> 👋</h1>
+                    <p>Hoy es un gran día para ayudar a nuestros amigos peludos.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar mascota, cliente...">
+                        <div id="searchResults" class="search-results hidden"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VISTA: DASHBOARD -->
+            <div id="view-dashboard" class="view active">
+                <div class="dashboard-content">
+                    <div class="actions-strip">
+                        <button class="btn-primary" id="btnNuevaConsulta">
+                            <i class="fas fa-plus"></i> Nueva Cita
+                        </button>
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="statTotalCitas">0</h3>
+                                    <p>Citas Agendadas</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background:#fef3c7; color:#d97706;"><i
+                                        class="fas fa-bell"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="statTotalEntregas">0</h3>
+                                    <p>Entregas Pendientes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="upcoming-appointments">
+                        <div class="section-header">
+                            <h2>Citas Pendientes de Atención</h2>
+                            <a href="#" class="view-all"
+                                onclick="document.querySelector('[data-target=\'view-citas\']').click()">Manejo
+                                detallado</a>
+                        </div>
+                        <div class="appointments-list" id="dashboardAppointments"></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- VISTA: CITAS -->
+            <div id="view-citas" class="view hidden">
+                <div class="section-header">
+                    <h2>Gestión de Citas (Expediente)</h2>
+                    <p class="text-muted">Directorio detallado de contactos y fechas pactadas pendientes de consulta.
+                    </p>
+                </div>
+                <div class="citas-table-container">
+                    <table class="citas-table">
+                        <thead>
+                            <tr>
+                                <th>Dueño / Contacto</th>
+                                <th>Mascota / Razón</th>
+                                <th>Fecha Programada</th>
+                                <th>Registro Entrada</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="citasTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VISTA: RECORDATORIOS DE ENTREGA -->
+            <div id="view-recordatorios" class="view hidden">
+                <div class="section-header">
+                    <div>
+                        <h2>Recordatorios de Entrega</h2>
+                        <p class="text-muted">Mascotas que ya fueron atendidas y esperan ser recogidas por el dueño.</p>
+                    </div>
+                </div>
+                <div class="reminders-list" id="recordatoriosList"></div>
+            </div>
+
+            <!-- VISTA: HISTORIAL -->
+            <div id="view-historial" class="view hidden">
+                <div class="section-header">
+                    <h2>Historial Clínico (Archivo)</h2>
+                    <p class="text-muted">Registro histórico de casos finalizados exitosamente en la plataforma.</p>
+                </div>
+
+                <div class="stats-cards" style="margin-bottom: 2rem;">
+                    <div class="stat-card"
+                        style="box-shadow: none; border: 1px solid var(--border-color); background: var(--bg-color);">
+                        <div class="stat-icon" style="background: #e0e7ff; color: #4338ca;"><i
+                                class="fas fa-layer-group"></i></div>
+                        <div class="stat-info">
+                            <h3 id="histTotalGlobal">0</h3>
+                            <p>Mascotas Atendidas (Histórico)</p>
+                        </div>
+                    </div>
+                    <div class="stat-card"
+                        style="box-shadow: none; border: 1px solid var(--border-color); background: var(--bg-color);">
+                        <div class="stat-icon" style="background: #dcfce7; color: #166534;"><i
+                                class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3 id="histTotalHoy">0</h3>
+                            <p>Atendidas Hoy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="citas-table-container">
+                    <table class="citas-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha de Salida (Entrega)</th>
+                                <th>Cliente / Dueño</th>
+                                <th>Paciente / Razón Orig.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historialTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VISTA: CALENDARIO -->
+            <div id="view-calendario" class="view hidden">
+                <div class="section-header">
+                    <h2>Calendario de Citas</h2>
+                    <div class="calendar-controls">
+                        <button id="btnPrevMonth" class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonthYear">Mes Año</h3>
+                        <button id="btnNextMonth" class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+            </div>
+
+            <!-- VISTA: AJUSTES -->
+            <div id="view-ajustes" class="view hidden">
+                <div class="section-header">
+                    <h2>Ajustes de Configuración</h2>
+                </div>
+                <div class="settings-card">
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label for="configDoctorName">Nombre del Doctor(a)</label>
+                            <input type="text" id="configDoctorName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="configClinicName">Nombre de la Veterinaria</label>
+                            <input type="text" id="configClinicName" required>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btnGuardarAjustes">Guardar Cambios</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Modal for New Cita -->
+    <div class="modal" id="consultaModal" aria-hidden="true">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Programar Nueva Cita</h2>
+                <button class="close-btn" id="closeModal" aria-label="Cerrar modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="consultaForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="ownerName">Nombre del Dueño</label>
+                            <input type="text" id="ownerName" placeholder="Ej. José" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="ownerPhone">Teléfono de Contacto</label>
+                            <input type="tel" id="ownerPhone" placeholder="Ej. 123-456-7890" required>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="petName">Mascota (Paciente)</label>
+                            <input type="text" id="petName" placeholder="Ej. Tammy" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="reason">Motivo Consulta</label>
+                            <select id="reason" required>
+                                <option value="Control General">Control General</option>
+                                <option value="Vacunación">Vacunación</option>
+                                <option value="Desparasitación">Desparasitación</option>
+                                <option value="Emergencia">Emergencia</option>
+                                <option value="Peluquería">Peluquería</option>
+                                <option value="Post-operatorio">Post-operatorio</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label for="scheduledDate">Día de la Cita</label>
+                            <input type="date" id="scheduledDate" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label for="scheduledTime">Hora Programada</label>
+                            <input type="time" id="scheduledTime" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" id="guardarConsulta">Agendar y Guardar
+                        Expediente</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Aceptar Cita -> Recordatorio -->
+    <div class="modal" id="aceptarCitaModal" aria-hidden="true">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h2>Programar Entrega</h2>
+                <button class="close-btn" id="closeAceptarCita" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="moverARecordatorioForm">
+                    <input type="hidden" id="aceptarCitaId">
+                    <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 1.05rem; line-height:1.5;">
+                        Has finalizado la atención de <strong id="lblAceptarMascota"
+                            style="color:var(--text-main);"></strong>. <br>¿A qué hora debe pasar <strong
+                            id="lblAceptarOwner"></strong> a recogerle?
+                    </p>
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label for="horaRecogida">Hora de Entrega Estimada</label>
+                        <input type="time" id="horaRecogida" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="background:#10b981; box-shadow:none;">
+                        <i class="fas fa-arrow-right"></i> Mover a Recordatorios
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
